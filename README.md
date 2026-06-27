@@ -131,9 +131,4 @@ Sau khi quá trình chạy test hoàn tất, hệ thống sẽ tự động tổ
    - Đường dẫn: `target/cucumber-html-reports/overview-features.html` (được tạo bởi plugin `maven-cucumber-reporting`).
    - Cung cấp biểu đồ tròn (Pie chart), thống kê thời gian chạy chi tiết của từng Step, Scenario, và Feature.
 
----
-
-## 👥 Tác giả (Author)
-- **MinhPhu**
-- Email: [phudao2k4@gmail.com](mailto:phudao2k4@gmail.com)
 
