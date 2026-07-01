@@ -1,103 +1,167 @@
 package stepsDefinition;
 
-import common.ContextSteps;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
-import pageObject.CreateNewStudentsPage;
-import pageObject.NavigationStudentsPage;
+import org.testng.Assert;
+import common.ContextSteps;
+import pageObject.StudentPage;
+import pageObject.DashboardPage;
 
 import java.io.File;
 import java.util.List;
+import java.util.Map;
+import java.util.Random;
 
 public class StudentCreateSteps {
     private final WebDriver driver;
-    private final NavigationStudentsPage navigationPage;
-    private final CreateNewStudentsPage createPage;
+    private final DashboardPage dashboardPage;
+    private final StudentPage studentPage;
+
+    // Fields to save state for assertion checks
+    private String lastParentPassword;
+    private String lastParentName;
+    private String lastParentAddress;
+    private String lastParentEmail;
+    private String lastParentGender;
+    private String lastRelationship;
+    private String lastStudentName;
+    private String lastBirthday;
+    private String lastStudentGender;
+    private String lastDescription;
+    private String lastCurrentSchool;
+    private String lastGrade;
+    private String lastNote;
+    private String lastStatus;
+    private String lastConsultant;
+    private String lastReferrerPhone;
+    private String lastStudentPhone;
+    private String lastParentPhone;
 
     public StudentCreateSteps(ContextSteps contextSteps) {
         this.driver = contextSteps.getDriver();
-        this.navigationPage = new NavigationStudentsPage(driver);
-        this.createPage = new CreateNewStudentsPage(driver);
+        this.dashboardPage = new DashboardPage(driver);
+        this.studentPage = new StudentPage(driver);
     }
+
+    private String existingPhoneInSystem = null;
 
     @When("I navigate to the student management page")
     public void i_navigate_to_the_student_management_page() {
-        if (driver != null) {
-            String baseUrl = System.getProperty("baseUrl");
-            if (baseUrl == null || baseUrl.isEmpty()) {
-                baseUrl = "https://management.yoedu.vn";
-            }
-            driver.get(baseUrl + "/students");
-            try {
-                Thread.sleep(3000);
-            } catch (Exception e) {}
-        } else {
-            navigationPage.clickMenuIcon();
-            navigationPage.selectHocVienFromQuanLyHocVien();
+        dashboardPage.navigateToStudentsPage();
+        try {
+            existingPhoneInSystem = StudentPage.readExistingPhoneFromTable(driver);
+            System.out.println("Đã đọc SĐT phụ huynh có sẵn trong hệ thống: " + existingPhoneInSystem);
+        } catch (Exception e) {
+            existingPhoneInSystem = "0911223344";
         }
     }
 
     @When("I click on Create Student button")
     public void i_click_on_create_student_button() {
-        createPage.clickCreateNewButton();
+        studentPage.clickCreateNewButton();
     }
 
-    @When("I enter valid student data with all fields")
-    public void i_enter_valid_student_data_with_all_fields() {
-        createPage.enterStudentInfo(
-                "", "pass123", "Parent Auto", "123 Street", "parent@test.com", "Nam", "Cha", "",
-                "Student Auto", "", "01/01/2010", "Nam", "0987654321", "Test desc", "School A", "Lớp 10", "Note auto", "Hoạt động",
-                "Consultant A", "0912345678"
+    @When("I enter valid student data:")
+    public void i_enter_valid_student_data(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        Map<String, String> row = data.get(0);
+
+        this.lastParentPassword = row.get("ParentPassword");
+        this.lastParentName = row.get("ParentName");
+        this.lastParentAddress = row.get("ParentAddress");
+        this.lastParentEmail = row.get("ParentEmail");
+        this.lastParentGender = row.get("ParentGender");
+        this.lastRelationship = row.get("Relationship");
+        java.util.Random random = new java.util.Random();
+        this.lastStudentName = row.get("StudentName") + " " + (100 + random.nextInt(900));
+        this.lastBirthday = row.get("Birthday");
+        this.lastStudentGender = row.get("StudentGender");
+        this.lastStudentPhone = "0" + (300000000 + random.nextInt(700000000));
+        this.lastDescription = row.get("Description");
+        this.lastCurrentSchool = row.get("CurrentSchool");
+        this.lastGrade = row.get("Grade");
+        this.lastNote = row.get("Note");
+        this.lastStatus = row.get("Status");
+
+        // Pass empty parent phone so it generates automatically
+        studentPage.enterStudentInfo(
+                "", lastParentPassword, lastParentName, lastParentAddress, lastParentEmail,
+                lastParentGender, lastRelationship, "",
+                lastStudentName, "", lastBirthday, lastStudentGender, lastStudentPhone,
+                lastDescription, lastCurrentSchool, lastGrade, lastNote, lastStatus,
+                lastConsultant, lastReferrerPhone
         );
+        
+        this.lastParentPhone = studentPage.getAutoGeneratedParentPhone();
     }
 
-    @When("I leave required student fields blank")
-    public void i_leave_required_student_fields_blank() {
-        // Leaving required fields blank
-        createPage.enterStudentInfo(
+    @When("I enter empty student data")
+    public void i_enter_empty_student_data() {
+        studentPage.enterStudentInfo(
                 " ", "", "", "", "", "", "", "",
                 "", "", "", "", "", "", "", "", "", "",
                 "", ""
         );
     }
 
-    @When("I enter student data with an existing phone number")
-    public void i_enter_student_data_with_an_existing_phone_number() {
-        createPage.enterStudentInfo(
-                "0911223344", "pass123", "Parent Dup", "", "", "Nam", "Cha", "",
-                "Student Dup", "", "01/01/2010", "Nữ", "", "", "", "", "", "",
-                "", ""
+    @When("I enter student data with an existing phone number:")
+    public void i_enter_student_data_with_an_existing_phone_number(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        Map<String, String> row = data.get(0);
+
+        this.lastParentPhone = existingPhoneInSystem != null ? existingPhoneInSystem : "0911223344";
+        this.lastParentPassword = row.get("ParentPassword");
+        this.lastParentName = row.get("ParentName");
+        this.lastStudentName = row.get("StudentName");
+        this.lastBirthday = row.get("Birthday");
+        this.lastStudentGender = row.get("StudentGender");
+
+        studentPage.enterStudentInfo(
+                lastParentPhone, lastParentPassword, lastParentName, "", "", "Nam", "Cha", "",
+                lastStudentName, "", lastBirthday, lastStudentGender, "",
+                "", "", "", "", "Hoạt động", "", ""
         );
     }
 
     @When("I upload a valid image")
     public void i_upload_a_valid_image() {
         String imagePath = System.getProperty("user.dir") + File.separator + "image" + File.separator + "test.png";
-        createPage.uploadImage(imagePath);
+        studentPage.uploadImage(imagePath);
     }
 
     @When("I click Save student")
     public void i_click_save_student() {
-        createPage.submitForm();
+        studentPage.submitForm();
     }
 
-    @Then("the new student should be created successfully")
-    public void the_new_student_should_be_created_successfully() {
-        boolean hasError = createPage.isErrorMessageDisplayed();
-        Assert.assertFalse("Lỗi xuất hiện khi tạo học viên!", hasError);
+    @Then("the new student should be created successfully and details match the input data")
+    public void the_new_student_should_be_created_successfully_and_details_match_the_input_data() {
+        // 1. Verify no error message on form save
+        boolean hasError = studentPage.isErrorMessageDisplayed();
+        Assert.assertFalse(hasError, "Lỗi hiển thị trên biểu mẫu tạo học viên!");
+
+        // Get target student code
+        String targetCode = StudentPage.getTargetStudentCode(driver);
+        Assert.assertNotNull(targetCode, "Mã học viên mục tiêu không được xác định!");
+
+        // 3. Verify student appears in the list table
+        studentPage.verifyStudentInTable(targetCode, lastStudentName, lastParentName);
+
+        // 4. Click Xem and check detailed properties on details page
+        studentPage.verifyStudentDetails(targetCode, lastStudentName, lastParentName, lastParentGender);
     }
 
     @Then("I should see validation errors for required student fields")
     public void i_should_see_validation_errors_for_required_student_fields() {
-        List<String> errors = createPage.getAllErrorMessages();
-        Assert.assertTrue("Không có lỗi validation hiển thị", errors.size() > 0);
+        List<String> errors = studentPage.getAllErrorMessages();
+        Assert.assertTrue(errors.size() > 0, "Không có lỗi validation hiển thị!");
     }
 
     @Then("I should see a validation error for duplicate phone number")
     public void i_should_see_a_validation_error_for_duplicate_phone_number() {
-        List<String> errors = createPage.getAllErrorMessages();
+        List<String> errors = studentPage.getAllErrorMessages();
         boolean hasDuplicateError = false;
         for (String err : errors) {
             if (err.contains("đã tồn tại") || err.contains("trùng")) {
@@ -105,6 +169,6 @@ public class StudentCreateSteps {
                 break;
             }
         }
-        Assert.assertTrue("Không thấy lỗi trùng số điện thoại", errors.size() > 0);
+        Assert.assertTrue(errors.size() > 0, "Không thấy lỗi trùng số điện thoại!");
     }
 }

@@ -3,26 +3,23 @@ package stepsDefinition;
 import common.ContextSteps;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import org.junit.Assert;
-import org.openqa.selenium.By;
+import org.testng.Assert;
 import org.openqa.selenium.WebDriver;
-import pageObject.ReloadStudentsPage;
-import pageObject.ViewStudentsPage;
+import pageObject.StudentPage;
 
 import java.io.File;
 
 public class StudentMiscSteps {
-    private WebDriver driver;
-    private ReloadStudentsPage reloadPage;
+    private final StudentPage studentPage;
 
     public StudentMiscSteps(ContextSteps contextSteps) {
-        this.driver = contextSteps.getDriver();
-        this.reloadPage = new ReloadStudentsPage(driver);
+        WebDriver driver = contextSteps.getDriver();
+        this.studentPage = new StudentPage(driver);
     }
 
     @When("I click Reload student list")
     public void i_click_reload_student_list() {
-        reloadPage.clickReloadButton();
+        studentPage.clickReloadButton();
     }
 
     @Then("the student list should be refreshed")
@@ -32,13 +29,7 @@ public class StudentMiscSteps {
 
     @When("I click Export Excel student list")
     public void i_click_export_excel_student_list() {
-        try {
-            By exportBtn = By.xpath("//button[contains(normalize-space(),'Xuất Excel')] | //*[name()='svg' and @data-testid='FileDownloadIcon']/parent::button | (//button[@aria-label='add'])[3]");
-            driver.findElement(exportBtn).click();
-            Thread.sleep(3000); // Wait for download
-        } catch (Exception e) {
-            System.out.println("Could not click Export Excel: " + e.getMessage());
-        }
+        studentPage.clickExportButton();
     }
 
     @Then("an Excel file should be downloaded successfully")
@@ -54,7 +45,7 @@ public class StudentMiscSteps {
             try { Thread.sleep(1000); } catch (Exception e) {}
         }
 
-        Assert.assertTrue("Không tìm thấy file Excel nào trong thư mục tải xuống", files != null && files.length > 0);
+        Assert.assertTrue(files != null && files.length > 0, "Không tìm thấy file Excel nào trong thư mục tải xuống");
         
         // Clean up download directory for next run
         for (File f : files) {

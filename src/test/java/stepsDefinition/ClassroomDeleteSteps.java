@@ -4,45 +4,42 @@ import common.ContextSteps;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.WebDriver;
-import pageObject.DeleteClassRoomPage;
-import pageObject.SearchClassRoomPage;
-import pageObject.VerifyClassRoomPage;
-import pageObject.CreateNewClassRoomPage;
+import pageObject.ClassroomPage;
 
 public class ClassroomDeleteSteps {
-    private WebDriver driver;
-    private DeleteClassRoomPage deletePage;
-    private VerifyClassRoomPage verifyPage;
+    private final WebDriver driver;
+    private final ClassroomPage classroomPage;
 
     public ClassroomDeleteSteps(ContextSteps contextSteps) {
         this.driver = contextSteps.getDriver();
-        this.deletePage = new DeleteClassRoomPage(driver);
-        this.verifyPage = new VerifyClassRoomPage(driver);
+        this.classroomPage = new ClassroomPage(driver);
     }
 
     @When("I click Delete classroom")
     public void i_click_delete_classroom() {
-        deletePage.clickMenu3Dot();
-        deletePage.clickXoa();
+        classroomPage.clickMenu3Dot();
+        classroomPage.clickXoa();
     }
 
     @When("I confirm the deletion")
     public void i_confirm_the_deletion() {
-        deletePage.xacNhanXoa();
+        classroomPage.xacNhanXoa();
     }
 
     @When("I cancel the deletion")
     public void i_cancel_the_deletion() {
-        deletePage.clickDong();
+        classroomPage.clickDong();
     }
 
     @Then("the classroom should be deleted successfully")
     public void the_classroom_should_be_deleted_successfully() {
-        verifyPage.verifyClassroomWithReload(CreateNewClassRoomPage.getTargetClassCode(driver), false);
+        String targetCode = ClassroomPage.getTargetClassCode(driver);
+        classroomPage.verifyClassroomWithReload(targetCode, false);
     }
 
     @Then("the classroom should still exist in the list")
     public void the_classroom_should_still_exist_in_the_list() {
-        verifyPage.verifyClassroomWithReload(CreateNewClassRoomPage.getTargetClassCode(driver), true);
+        String targetCode = ClassroomPage.getTargetClassCode(driver);
+        classroomPage.verifyClassroomWithReload(targetCode, true);
     }
 }

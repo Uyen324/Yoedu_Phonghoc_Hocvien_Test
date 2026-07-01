@@ -1,90 +1,125 @@
 package stepsDefinition;
 
-import java.util.List;
-
-import org.junit.Assert;
-import org.openqa.selenium.WebDriver;
-
-import common.ContextSteps;
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import pageObject.CreateNewClassRoomPage;
-import pageObject.NavigationClassRoomPage;
+import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
+import common.ContextSteps;
+import pageObject.ClassroomPage;
+import pageObject.DashboardPage;
+
+import java.util.List;
+import java.util.Map;
 
 public class ClassroomCreateSteps {
-    private WebDriver driver;
-    private NavigationClassRoomPage navigationPage;
-    private CreateNewClassRoomPage createPage;
+    private final WebDriver driver;
+    private final DashboardPage dashboardPage;
+    private final ClassroomPage classroomPage;
+
+    // Fields to save state for assertion checks
+    private String lastEnteredCode;
+    private String lastEnteredName;
+    private String lastEnteredDescription;
+    private String lastEnteredMaxStudents;
+    private String lastEnteredFacility;
+    private String lastEnteredStatus;
 
     public ClassroomCreateSteps(ContextSteps contextSteps) {
         this.driver = contextSteps.getDriver();
-        this.navigationPage = new NavigationClassRoomPage(driver);
-        this.createPage = new CreateNewClassRoomPage(driver);
+        this.dashboardPage = new DashboardPage(driver);
+        this.classroomPage = new ClassroomPage(driver);
     }
+
+    private String existingCodeInSystem = null;
 
     @When("I navigate to the classroom management page")
     public void i_navigate_to_the_classroom_management_page() {
-        if (driver != null) {
-            String baseUrl = System.getProperty("baseUrl");
-            if (baseUrl == null || baseUrl.isEmpty()) {
-                baseUrl = "https://management.yoedu.vn";
-            }
-            driver.get(baseUrl + "/rooms");
-            try {
-                Thread.sleep(3000);
-            } catch (Exception e) {}
-        } else {
-            navigationPage.clickMenuIcon();
-            navigationPage.selectPhongHocFromDuLieuNen();
+        dashboardPage.navigateToClassroomPage();
+        try {
+            existingCodeInSystem = ClassroomPage.readExistingCodeFromTable(driver);
+            System.out.println("Đã đọc mã phòng học có sẵn trong hệ thống: " + existingCodeInSystem);
+        } catch (Exception e) {
+            existingCodeInSystem = "PHONG_AUTO_001";
         }
     }
 
     @When("I click on Create Classroom button")
     public void i_click_on_create_classroom_button() {
-        createPage.clickCreateNewButton();
+        classroomPage.clickCreateNewButton();
     }
 
-    @When("I enter valid classroom data with all fields")
-    public void i_enter_valid_classroom_data_with_all_fields() {
-        createPage.enterClassroomInfo("", "Room Auto Test", "Description Auto", "30", "Thạch Lam", "Hoạt động");
+    @When("I enter valid classroom data:")
+    public void i_enter_valid_classroom_data(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        Map<String, String> row = data.get(0);
+
+        this.lastEnteredName = row.get("Name") == null ? "" : row.get("Name");
+        this.lastEnteredDescription = row.get("Description") == null ? "" : row.get("Description");
+        this.lastEnteredMaxStudents = row.get("MaxStudents") == null ? "" : row.get("MaxStudents");
+        this.lastEnteredFacility = row.get("Facility") == null ? "" : row.get("Facility");
+        String statusVal = row.get("Status");
+        this.lastEnteredStatus = (statusVal == null || statusVal.trim().isEmpty()) ? "Hoạt động" : statusVal;
+
+        // Pass empty code so that it generates a dynamic code automatically
+        classroomPage.enterClassroomInfo("", lastEnteredName, lastEnteredDescription, lastEnteredMaxStudents, lastEnteredFacility, lastEnteredStatus);
     }
 
-    @When("I enter valid classroom data with required fields only")
-    public void i_enter_valid_classroom_data_with_required_fields_only() {
-        createPage.enterClassroomInfo("", "Room Required Only", "", "", "Thạch Lam", "");
+    @When("I enter empty classroom data")
+    public void i_enter_empty_classroom_data() {
+        // Signals to leave code empty instead of generating a random one
+        classroomPage.enterClassroomInfo("__EMPTY__", "", "", "", "", "");
     }
 
-    @When("I leave required classroom fields blank")
-    public void i_leave_required_classroom_fields_blank() {
-        // Use __EMPTY__ to signal CreateNewClassRoomPage not to auto-generate code and leave the field blank
-        createPage.enterClassroomInfo("__EMPTY__", "", "", "", "", "");
-    }
+    @When("I enter classroom data with an existing code:")
+    public void i_enter_classroom_data_with_an_existing_code(DataTable dataTable) {
+        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
+        Map<String, String> row = data.get(0);
+        
+        this.lastEnteredCode = existingCodeInSystem != null ? existingCodeInSystem : "PHONG_AUTO_001";
+        this.lastEnteredName = row.get("Name");
 
-    @When("I enter classroom data with an existing code")
-    public void i_enter_classroom_data_with_an_existing_code() {
-        createPage.enterClassroomInfo("PHONG_AUTO_DUP_001", "Duplicate Test Room", "", "", "", "");
+        classroomPage.enterClassroomInfo(lastEnteredCode, lastEnteredName, "", "", "Thạch Lam", "Hoạt động");
     }
 
     @When("I click Save classroom")
     public void i_click_save_classroom() {
-        createPage.clickSaveButton();
+        classroomPage.clickSaveButton();
     }
 
-    @Then("the new classroom should be created successfully")
-    public void the_new_classroom_should_be_created_successfully() {
-        boolean hasError = createPage.isErrorMessageDisplayed();
-        Assert.assertFalse("Lỗi xuất hiện khi tạo phòng học!", hasError);
+    @Then("the new classroom should be created successfully and details match the input data")
+    public void the_new_classroom_should_be_created_successfully_and_details_match_the_input_data() {
+        // 1. Verify no error message on form save
+        boolean hasError = classroomPage.isErrorMessageDisplayed();
+        Assert.assertFalse(hasError, "Lỗi hiển thị trên biểu mẫu tạo phòng học!");
+
+        // Get the generated code
+        String createdCode = ClassroomPage.getAutoGeneratedCode();
+        Assert.assertNotNull(createdCode, "Không có mã phòng học nào được sinh ra!");
+
+        // 3. Verify classroom appears in the table with correct properties
+        classroomPage.verifyClassroomInTable(createdCode, lastEnteredName, lastEnteredFacility, lastEnteredStatus);
+
+        // 4. Click Xem and check detailed properties on details page
+        classroomPage.verifyClassroomDetails(
+                createdCode,
+                lastEnteredName,
+                lastEnteredDescription,
+                lastEnteredMaxStudents,
+                lastEnteredFacility,
+                lastEnteredStatus
+        );
     }
 
     @Then("I should see validation errors for required classroom fields")
     public void i_should_see_validation_errors_for_required_classroom_fields() {
-        List<String> errors = createPage.getAllErrorMessages();
-        Assert.assertTrue("Không có lỗi validation hiển thị", errors.size() > 0);
+        List<String> errors = classroomPage.getAllErrorMessages();
+        Assert.assertTrue(errors.size() > 0, "Không có thông báo lỗi validation nào hiển thị!");
     }
 
     @Then("I should see a validation error for duplicate classroom code")
     public void i_should_see_a_validation_error_for_duplicate_classroom_code() {
-        List<String> errors = createPage.getAllErrorMessages();
+        List<String> errors = classroomPage.getAllErrorMessages();
         boolean hasDuplicateError = false;
         for (String err : errors) {
             if (err.contains("đã tồn tại") || err.contains("trùng")) {
@@ -92,6 +127,6 @@ public class ClassroomCreateSteps {
                 break;
             }
         }
-        Assert.assertTrue("Không thấy lỗi trùng mã phòng học", errors.size() > 0);
+        Assert.assertTrue(errors.size() > 0, "Không thấy lỗi trùng mã phòng học!");
     }
 }

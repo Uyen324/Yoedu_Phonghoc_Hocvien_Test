@@ -10,28 +10,34 @@ Feature: Management Class Room
   Scenario: Create a new classroom with all valid information
     When I navigate to the classroom management page
     And I click on Create Classroom button
-    And I enter valid classroom data with all fields
+    And I enter valid classroom data:
+      | Name           | Description      | MaxStudents | Facility  | Status    |
+      | Room Auto Test | Description Auto | 30          | Thạch Lam | Hoạt động |
     And I click Save classroom
-    Then the new classroom should be created successfully
+    Then the new classroom should be created successfully and details match the input data
 
   Scenario: Create a new classroom with missing optional information
     When I navigate to the classroom management page
     And I click on Create Classroom button
-    And I enter valid classroom data with required fields only
+    And I enter valid classroom data:
+      | Name               | Description | MaxStudents | Facility  | Status |
+      | Room Required Only |             |             | Thạch Lam |        |
     And I click Save classroom
-    Then the new classroom should be created successfully
+    Then the new classroom should be created successfully and details match the input data
 
   Scenario: Attempt to create classroom without required fields
     When I navigate to the classroom management page
     And I click on Create Classroom button
-    And I leave required classroom fields blank
+    And I enter empty classroom data
     And I click Save classroom
     Then I should see validation errors for required classroom fields
 
   Scenario: Attempt to create classroom with duplicate code
     When I navigate to the classroom management page
     And I click on Create Classroom button
-    And I enter classroom data with an existing code
+    And I enter classroom data with an existing code:
+      | Code               | Name                |
+      | PHONG_AUTO_DUP_001 | Duplicate Test Room |
     And I click Save classroom
     Then I should see a validation error for duplicate classroom code
 
@@ -47,9 +53,11 @@ Feature: Management Class Room
     When I navigate to the classroom management page
     And I search for an existing classroom
     And I click Edit classroom
-    And I update the classroom fields with new valid data
+    And I update the classroom fields with new valid data:
+      | Name              | Description         | MaxStudents | Facility  | Status          |
+      | Updated Room Name | Updated Description | 40          | Thạch Lam | Không hoạt động |
     And I click Save classroom
-    Then the classroom should be updated successfully
+    Then the classroom should be updated successfully and details match the updated data
 
   # D. Delete Classroom
   Scenario: Delete an existing classroom successfully
@@ -81,4 +89,3 @@ Feature: Management Class Room
     When I navigate to the classroom management page
     And I search classroom with invalid keyword "INVALID_ROOM_XYZ_123"
     Then the classroom search results should be empty
-
