@@ -24,7 +24,7 @@ public class StudentMiscSteps {
 
     @Then("the student list should be refreshed")
     public void the_student_list_should_be_refreshed() {
-        System.out.println("Verified student list is refreshed.");
+        Assert.assertTrue(studentPage.isStudentListDisplayed(), "Student list is not displayed after refreshing!");
     }
 
     @When("I click Export Excel student list")
@@ -36,19 +36,21 @@ public class StudentMiscSteps {
     public void an_excel_file_should_be_downloaded_successfully() {
         String downloadPath = System.getProperty("user.dir") + File.separator + "downloads";
         File dir = new File(downloadPath);
-        File[] files = null;
-        for (int i = 0; i < 15; i++) {
-            files = dir.listFiles((d, name) -> name.endsWith(".xlsx") || name.endsWith(".xls"));
-            if (files != null && files.length > 0) {
-                break;
-            }
-            try { Thread.sleep(1000); } catch (Exception e) {}
-        }
+        
+        org.openqa.selenium.support.ui.FluentWait<File> fileWait = new org.openqa.selenium.support.ui.FluentWait<>(dir)
+                .withTimeout(java.time.Duration.ofSeconds(15))
+                .pollingEvery(java.time.Duration.ofMillis(500))
+                .ignoring(Exception.class);
 
-        Assert.assertTrue(files != null && files.length > 0, "Không tìm thấy file Excel nào trong thư mục tải xuống");
+        File[] downloadedFiles = fileWait.until(d -> {
+            File[] fList = d.listFiles((dirPath, name) -> name.endsWith(".xlsx") || name.endsWith(".xls"));
+            return (fList != null && fList.length > 0) ? fList : null;
+        });
+
+        Assert.assertTrue(downloadedFiles != null && downloadedFiles.length > 0, "Không tìm thấy file Excel nào trong thư mục tải xuống");
         
         // Clean up download directory for next run
-        for (File f : files) {
+        for (File f : downloadedFiles) {
             f.delete();
         }
     }

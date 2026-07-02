@@ -7,11 +7,10 @@ import org.openqa.selenium.WebDriver;
 import pageObject.ClassroomPage;
 
 public class ClassroomDeleteSteps {
-    private final WebDriver driver;
     private final ClassroomPage classroomPage;
 
     public ClassroomDeleteSteps(ContextSteps contextSteps) {
-        this.driver = contextSteps.getDriver();
+        WebDriver driver = contextSteps.getDriver();
         this.classroomPage = new ClassroomPage(driver);
     }
 
@@ -33,13 +32,13 @@ public class ClassroomDeleteSteps {
 
     @Then("the classroom should be deleted successfully")
     public void the_classroom_should_be_deleted_successfully() {
-        String targetCode = ClassroomPage.getTargetClassCode(driver);
+        String targetCode = classroomPage.getTargetClassCode();
         classroomPage.verifyClassroomWithReload(targetCode, false);
     }
 
     @Then("the classroom should still exist in the list")
     public void the_classroom_should_still_exist_in_the_list() {
-        String targetCode = ClassroomPage.getTargetClassCode(driver);
+        String targetCode = classroomPage.getTargetClassCode();
         classroomPage.verifyClassroomWithReload(targetCode, true);
     }
 }

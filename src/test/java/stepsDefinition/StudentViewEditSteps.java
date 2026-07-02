@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 
 public class StudentViewEditSteps {
-    private final WebDriver driver;
     private final StudentPage studentPage;
 
     // Fields to save state for assertion checks
@@ -34,13 +33,13 @@ public class StudentViewEditSteps {
     private String lastReferrerPhone;
 
     public StudentViewEditSteps(ContextSteps contextSteps) {
-        this.driver = contextSteps.getDriver();
+        WebDriver driver = contextSteps.getDriver();
         this.studentPage = new StudentPage(driver);
     }
 
     @When("I search for an existing student")
     public void i_search_for_an_existing_student() {
-        String studentCode = StudentPage.getTargetStudentCode(driver);
+        String studentCode = studentPage.getTargetStudentCode();
         studentPage.findStudentByCode(studentCode);
     }
 
@@ -59,8 +58,7 @@ public class StudentViewEditSteps {
 
     @When("I click Edit student")
     public void i_click_edit_student() {
-        driver.navigate().back();
-        try { Thread.sleep(2000); } catch (Exception e) {}
+        studentPage.goBack();
         studentPage.clickMenu3Dot();
         studentPage.clickSua();
     }
@@ -89,7 +87,7 @@ public class StudentViewEditSteps {
 
         studentPage.enterStudentInfo(
                 "", "", lastParentName, lastParentAddress, lastParentEmail, lastParentGender, lastRelationship, "",
-                lastStudentName, "", lastBirthday, lastStudentGender, lastStudentPhone,
+                lastStudentName, "__NO_CHANGE__", lastBirthday, lastStudentGender, lastStudentPhone,
                 lastDescription, lastCurrentSchool, lastGrade, lastNote, lastStatus,
                 lastConsultant, lastReferrerPhone
         );
@@ -100,10 +98,9 @@ public class StudentViewEditSteps {
         boolean hasError = studentPage.isErrorMessageDisplayed();
         Assert.assertFalse(hasError, "Lỗi xuất hiện khi cập nhật học viên!");
 
-        // Return to the list page
-        studentPage.clickBackButton();
+        studentPage.waitForRedirectToList();
 
-        String targetCode = StudentPage.getTargetStudentCode(driver);
+        String targetCode = studentPage.getTargetStudentCode();
 
         // Verify updated student row in list table
         studentPage.verifyStudentInTable(targetCode, lastStudentName, lastParentName);

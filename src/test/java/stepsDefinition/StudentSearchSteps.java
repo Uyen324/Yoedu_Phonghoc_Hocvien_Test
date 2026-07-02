@@ -49,7 +49,8 @@ public class StudentSearchSteps {
     @When("I fill in multiple advanced search criteria")
     public void i_fill_in_multiple_advanced_search_criteria() {
         studentPage.clickAdvancedSearchBar();
-        studentPage.enterAdvancedSearchContent("0912345678"); // Search by referrer phone number
+        String referrerPhone = System.getProperty("student.default.referrerPhone", "0912345678");
+        studentPage.enterAdvancedSearchContent(referrerPhone); // Search by referrer phone number
     }
 
     @When("I click Search in advanced search")

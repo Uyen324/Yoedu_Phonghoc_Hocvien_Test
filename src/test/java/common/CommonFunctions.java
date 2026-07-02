@@ -84,13 +84,4 @@ public class CommonFunctions {
         }
     }
 
-    public void waitTime(int intSecond) {
-        try {
-            Thread.sleep(intSecond * 1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-    }
-
-
 }

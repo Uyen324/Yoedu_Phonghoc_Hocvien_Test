@@ -24,26 +24,14 @@ public class LoginPage extends BasePage {
         if (baseUrl == null || baseUrl.isEmpty()) {
             baseUrl = "https://management.yoedu.vn";
         }
-        driver.get(baseUrl + "/");
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        navigateTo(baseUrl + "/");
+        waitVisible(inputUsername);
     }
 
     public void fillUsernameAndPassword(String username, String password) {
         try {
-            waitVisible(inputUsername);
-            Thread.sleep(2000); // React rendering safety margin
-            
-            driver.findElement(inputUsername).clear();
-            driver.findElement(inputUsername).sendKeys(username);
-            
-            Thread.sleep(2000); // React rendering safety margin
-            
-            driver.findElement(inputPassword).clear();
-            driver.findElement(inputPassword).sendKeys(password);
+            type(inputUsername, username);
+            type(inputPassword, password);
         } catch (Exception e) {
             Assert.fail("Không thể nhập username/password: " + e.getMessage());
         }
@@ -51,13 +39,8 @@ public class LoginPage extends BasePage {
 
     public void clickDangNhap() {
         try {
-            waitClickable(btnDangNhap);
-            Thread.sleep(2000);
-            driver.findElement(btnDangNhap).click();
-            
-            // Wait until the login succeeds and navigates to the dashboard (menu icon is visible)
-            WebDriverWait loginWait = new WebDriverWait(driver, Duration.ofSeconds(15));
-            loginWait.until(ExpectedConditions.visibilityOfElementLocated(menuIcon));
+            click(btnDangNhap);
+            waitVisible(menuIcon);
             System.out.println("Đăng nhập thành công và đã xuất hiện menu icon.");
         } catch (Exception e) {
             Assert.fail("Không thể click nút Đăng nhập hoặc đăng nhập thất bại: " + e.getMessage());

@@ -12,6 +12,7 @@ public class DashboardPage extends BasePage {
     private final By phongHocMenu = By.xpath("//*[contains(text(),'Phòng học')]");
     private final By quanLyHocVienMenu = By.xpath("//*[contains(text(),'Quản lý học viên')]");
     private final By hocVienMenu = By.xpath("//*[contains(text(),'Học viên')]");
+    private final By searchInput = By.xpath("//input[@placeholder='Tìm kiếm ...']");
 
     public DashboardPage(WebDriver driver) {
         super(driver);
@@ -20,7 +21,6 @@ public class DashboardPage extends BasePage {
     public void clickMenuIcon() {
         try {
             click(menuIcon);
-            Thread.sleep(2000);
         } catch (Exception e) {
             Assert.fail("Không thể click menu icon: " + e.getMessage());
         }
@@ -31,10 +31,8 @@ public class DashboardPage extends BasePage {
         if (baseUrl == null || baseUrl.isEmpty()) {
             baseUrl = "https://management.yoedu.vn";
         }
-        driver.get(baseUrl + "/rooms");
-        try {
-            Thread.sleep(3000);
-        } catch (Exception e) {}
+        navigateTo(baseUrl + "/rooms");
+        waitVisible(searchInput);
     }
 
     public void navigateToStudentsPage() {
@@ -42,18 +40,14 @@ public class DashboardPage extends BasePage {
         if (baseUrl == null || baseUrl.isEmpty()) {
             baseUrl = "https://management.yoedu.vn";
         }
-        driver.get(baseUrl + "/students");
-        try {
-            Thread.sleep(3000);
-        } catch (Exception e) {}
+        navigateTo(baseUrl + "/students");
+        waitVisible(searchInput);
     }
 
     public void selectPhongHocFromDuLieuNen() {
         try {
             click(duLieuNenMenu);
-            Thread.sleep(2000);
             click(phongHocMenu);
-            Thread.sleep(2000);
         } catch (Exception e) {
             Assert.fail("Không thể chọn Dữ liệu nền -> Phòng học: " + e.getMessage());
         }
@@ -62,9 +56,7 @@ public class DashboardPage extends BasePage {
     public void selectHocVienFromQuanLyHocVien() {
         try {
             click(quanLyHocVienMenu);
-            Thread.sleep(2000);
             click(hocVienMenu);
-            Thread.sleep(2000);
         } catch (Exception e) {
             Assert.fail("Không thể chọn Quản lý học viên -> Học viên: " + e.getMessage());
         }

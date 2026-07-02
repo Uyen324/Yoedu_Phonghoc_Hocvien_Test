@@ -7,22 +7,25 @@ import org.openqa.selenium.WebDriver;
 import pageObject.ClassroomPage;
 
 public class ClassroomStatusSteps {
-    private final WebDriver driver;
     private final ClassroomPage classroomPage;
+    private boolean initialStatus;
+    private String targetCode;
 
     public ClassroomStatusSteps(ContextSteps contextSteps) {
-        this.driver = contextSteps.getDriver();
+        WebDriver driver = contextSteps.getDriver();
         this.classroomPage = new ClassroomPage(driver);
     }
 
     @When("I toggle the status of the classroom")
     public void i_toggle_the_status_of_the_classroom() {
-        String targetCode = ClassroomPage.getTargetClassCode(driver);
+        targetCode = classroomPage.getTargetClassCode();
+        initialStatus = classroomPage.isClassroomStatusChecked(targetCode);
         classroomPage.toggleStatus(targetCode);
     }
 
     @Then("the classroom status should be updated")
     public void the_classroom_status_should_be_updated() {
-        System.out.println("Verified classroom status update");
+        boolean currentStatus = classroomPage.isClassroomStatusChecked(targetCode);
+        org.testng.Assert.assertNotEquals(currentStatus, initialStatus, "Trạng thái phòng học chưa được cập nhật thành công!");
     }
 }

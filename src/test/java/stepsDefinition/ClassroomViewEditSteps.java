@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 
 public class ClassroomViewEditSteps {
-    private final WebDriver driver;
     private final ClassroomPage classroomPage;
 
     // Fields to save state for assertion checks
@@ -23,13 +22,13 @@ public class ClassroomViewEditSteps {
     private String lastEnteredStatus;
 
     public ClassroomViewEditSteps(ContextSteps contextSteps) {
-        this.driver = contextSteps.getDriver();
+        WebDriver driver = contextSteps.getDriver();
         this.classroomPage = new ClassroomPage(driver);
     }
 
     @When("I search for an existing classroom")
     public void i_search_for_an_existing_classroom() {
-        classroomPage.findClassByCode(ClassroomPage.getTargetClassCode(driver));
+        classroomPage.findClassByCode(classroomPage.getTargetClassCode());
     }
 
     @When("I click to view the classroom details")
@@ -62,7 +61,7 @@ public class ClassroomViewEditSteps {
         this.lastEnteredFacility = row.get("Facility");
         this.lastEnteredStatus = row.get("Status");
 
-        classroomPage.enterClassroomInfo("", lastEnteredName, lastEnteredDescription, lastEnteredMaxStudents, lastEnteredFacility, lastEnteredStatus);
+        classroomPage.enterClassroomInfo("__NO_CHANGE__", lastEnteredName, lastEnteredDescription, lastEnteredMaxStudents, lastEnteredFacility, lastEnteredStatus);
     }
 
     @Then("the classroom should be updated successfully and details match the updated data")
@@ -70,10 +69,9 @@ public class ClassroomViewEditSteps {
         boolean hasError = classroomPage.isErrorMessageDisplayed();
         Assert.assertFalse(hasError, "Lỗi xuất hiện khi cập nhật phòng học!");
 
-        // Return to list page
-        classroomPage.clickBackButton();
+        classroomPage.waitForRedirectToList();
 
-        String targetCode = ClassroomPage.getTargetClassCode(driver);
+        String targetCode = classroomPage.getTargetClassCode();
 
         // Verify updated row in the table
         classroomPage.verifyClassroomInTable(targetCode, lastEnteredName, lastEnteredFacility, lastEnteredStatus);

@@ -7,11 +7,10 @@ import org.openqa.selenium.WebDriver;
 import pageObject.StudentPage;
 
 public class StudentDeleteSteps {
-    private final WebDriver driver;
     private final StudentPage studentPage;
 
     public StudentDeleteSteps(ContextSteps contextSteps) {
-        this.driver = contextSteps.getDriver();
+        WebDriver driver = contextSteps.getDriver();
         this.studentPage = new StudentPage(driver);
     }
 
@@ -23,7 +22,7 @@ public class StudentDeleteSteps {
 
     @Then("the student should be deleted successfully")
     public void the_student_should_be_deleted_successfully() {
-        String studentCode = StudentPage.getTargetStudentCode(driver);
+        String studentCode = studentPage.getTargetStudentCode();
         studentPage.verifyStudentWithReload(studentCode, false);
     }
 }

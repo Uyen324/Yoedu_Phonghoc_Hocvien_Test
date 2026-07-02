@@ -15,6 +15,8 @@ import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import pageObject.ClassroomPage;
 import pageObject.StudentPage;
+import common.CommonFunctions;
+import common.ThreadWebDriver;
 
 public class ContextSteps {
     public static WebDriver driver;
@@ -63,7 +65,7 @@ public class ContextSteps {
                     chromeOptions.setExperimentalOption("prefs", prefs);
 
                     ChromeDriverService driverService = ChromeDriverService.createDefaultService();
-                    ChromeDriver driver = new ChromeDriver(driverService, chromeOptions);
+                    driver = new ChromeDriver(driverService, chromeOptions);
 
                     ThreadWebDriver.set(driver);
                     ContextSteps.driver = ThreadWebDriver.get();
