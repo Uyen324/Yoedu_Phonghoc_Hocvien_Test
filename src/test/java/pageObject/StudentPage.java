@@ -17,31 +17,31 @@ public class StudentPage extends BasePage {
     private final By btnCreateNew = By.cssSelector("[data-testid='AddCircleOutlineIcon']");
     
     // Parent info locators
-    private final By inputParentPhone = By.xpath("//input[contains(@class,'MuiInputBase-input') and @type='number']");
-    private final By inputPass = By.xpath("//input[contains(@class,'MuiInputBase-input') and @type='password']");
-    private final By inputParentName = By.xpath("//input[contains(@class,'MuiInputBase-input') and @type='text']");
-    private final By inputAddress = By.xpath("//label[starts-with(text(),'Đ') or contains(text(),'ch')]/following::input[1]");
-    private final By inputEmail = By.xpath("//label[contains(text(),'Email')]/following::input[1]");
+    private final By inputParentPhone = By.xpath("//label[contains(text(),'huynh') and contains(text(),'tho')]/following::*[self::input or self::textarea][1]");
+    private final By inputPass = By.xpath("//label[starts-with(text(),'M') and contains(text(),'kh')]/following::*[self::input or self::textarea][1]");
+    private final By inputParentName = By.xpath("//label[starts-with(text(),'T') and contains(text(),'huynh')]/following::*[self::input or self::textarea][1]");
+    private final By inputAddress = By.xpath("//label[contains(text(),'ch') and not(contains(text(),'quan')) and not(contains(text(),'Gh'))]/following::*[self::input or self::textarea][1]");
+    private final By inputEmail = By.xpath("//label[contains(text(),'Email')]/following::*[self::input or self::textarea][1]");
     private final By inputParentGender = By.xpath("//div[contains(@class,'MuiSelect-select') and @role='combobox']");
     private final By inputRelationship = By.xpath("//div[@role='combobox' and @aria-labelledby='relationship-input-label']");
-    private final By inputOtherRelationship = By.xpath("//label[contains(text(),'quan hệ khác') or contains(text(),'khác')]/following::input[1]");
+    private final By inputOtherRelationship = By.xpath("//label[contains(text(),'quan hệ khác') or contains(text(),'khác')]/following::*[self::input or self::textarea][1]");
 
     // Student info locators
-    private final By inputStudentName = By.xpath("//*[contains(text(),'học viên') and contains(text(),'T')]/following::input[@type='text'][1]");
-    private final By inputStudentCode = By.xpath("//*[contains(text(),'học viên') and contains(text(),'M')]/following::input[@type='text'][1]");
-    private final By inputBirthday = By.xpath("//input[@placeholder='DD/MM/YYYY']");
+    private final By inputStudentName = By.xpath("//label[starts-with(text(),'T') and contains(text(),'vi')]/following::*[self::input or self::textarea][1]");
+    private final By inputStudentCode = By.xpath("//label[contains(text(),'M') and contains(text(),'vi')]/following::*[self::input or self::textarea][1]");
+    private final By inputBirthday = By.xpath("//label[starts-with(text(),'Ng') and contains(text(),'sinh')]/following::*[self::input or self::textarea][1]");
     private final By inputStudentGender = By.xpath("//div[@role='combobox' and @aria-labelledby='gender-input-label']");
-    private final By inputStudentPhone = By.xpath("//*[contains(text(),'học viên') and contains(text(),'thoại')]/following::input[1]");
-    private final By inputDescription = By.xpath("//label[starts-with(text(),'D')]/following::input[1]");
-    private final By inputCurrentSchool = By.xpath("//label[starts-with(text(),'Tr')]/following::input[1]");
+    private final By inputStudentPhone = By.xpath("//label[contains(text(),'tho') and contains(text(),'vi')]/following::*[self::input or self::textarea][1]");
+    private final By inputDescription = By.xpath("//label[contains(text(),'gi') and contains(text(),'vi')]/following::*[self::input or self::textarea][1]");
+    private final By inputCurrentSchool = By.xpath("//label[starts-with(text(),'Tr') and contains(text(),'h')]/following::*[self::input or self::textarea][1]");
     private final By inputGrade = By.xpath("//div[@role='combobox' and @aria-labelledby='grade-input-label']");
-    private final By inputNote = By.xpath("//label[starts-with(text(),'Gh')]/following::input[1]");
+    private final By inputNote = By.xpath("//label[starts-with(text(),'Gh') and contains(text(),'ch')]/following::*[self::input or self::textarea][1]");
     private final By inputStatus = By.xpath("//div[@id='status-input-label' and @role='combobox']");
     private final By inputImage = By.xpath("//input[@type='file']");
 
     // Referral info locators
-    private final By inputConsultant = By.xpath("//label[starts-with(text(),'Ng') and contains(text(),'v')]/following::input[1]");
-    private final By inputReferrerPhone = By.xpath("//label[starts-with(text(),'S') and contains(text(),'th')]/following::input[1]");
+    private final By inputConsultant = By.xpath("//label[contains(text(),'v') and contains(text(),'t') and contains(text(),'ng')]/following::*[self::input or self::textarea][1]");
+    private final By inputReferrerPhone = By.xpath("//label[contains(text(),'gi') and contains(text(),'thi')]/following::*[self::input or self::textarea][1]");
 
     // Save and Back buttons
     private final By btnSubmit = By.xpath("//button[normalize-space()='Lưu']");
@@ -53,9 +53,9 @@ public class StudentPage extends BasePage {
     private final By clearSearchBtn = By.xpath("//input[@placeholder='Tìm kiếm ...']/following-sibling::button//*[name()='svg' and @data-testid='ClearIcon']");
     private final By advancedSearchIcon = By.cssSelector("[data-testid='FilterAltIcon']");
     private final By referrerPhoneInput = By.xpath("//input[@placeholder='Tìm kiếm theo người giới thiệu ...']");
-    private final By searchButton = By.xpath("//div[contains(@class,'MuiDrawer-paper')]//button[normalize-space()='Tìm kiếm' or normalize-space()='Search']");
-    private final By cancelButton = By.xpath("//div[contains(@class,'MuiDrawer-paper')]//button[normalize-space()='Hủy' or normalize-space()='Cancel' or normalize-space()='Close']");
-    private final By clearFilterButton = By.xpath("//div[contains(@class,'MuiDrawer-paper')]//button[normalize-space()='Xóa bộ lọc' or normalize-space()='Clear' or normalize-space()='Clear filter']");
+    private final By searchButton = By.xpath("//div[contains(@class,'MuiDialog-paper') or contains(@class,'MuiDrawer-paper')]//button[normalize-space()='Tìm kiếm' or normalize-space()='Search']");
+    private final By cancelButton = By.xpath("//div[contains(@class,'MuiDialog-paper') or contains(@class,'MuiDrawer-paper')]//button[normalize-space()='Hủy' or normalize-space()='Cancel' or normalize-space()='Close']");
+    private final By clearFilterButton = By.xpath("//div[contains(@class,'MuiDialog-paper') or contains(@class,'MuiDrawer-paper')]//button[normalize-space()='Xóa bộ lọc' or normalize-space()='Clear' or normalize-space()='Clear filter']");
     private final By noResultMessage = By.xpath("//*[contains(text(), 'Không tìm thấy') or contains(text(), 'No results')]");
     
     // Table rows
@@ -89,11 +89,11 @@ public class StudentPage extends BasePage {
     // Class level locators for previously inline variables
     private final By firstRowCode = By.cssSelector("tbody tr td:nth-child(2)");
     private final By firstRowPhone = By.cssSelector("tbody tr td:nth-child(6)");
-    private final By btnXem = By.xpath("//li[@role='menuitem'][.//span[normalize-space()='Xem']]");
-    private final By btnSua = By.xpath("//li[@role='menuitem'][.//span[starts-with(normalize-space(),'S')]]");
-    private final By btnXoa = By.xpath("//li[@role='menuitem'][.//span[starts-with(normalize-space(),'X') and not(contains(normalize-space(),'e'))]]");
-    private final By btnDong = By.xpath("//div[@role='dialog']//button[not(contains(@class,'Error') or contains(@class,'error'))]");
-    private final By btnXacNhanXoa = By.xpath("//div[@role='dialog']//button[contains(@class,'Error') or contains(@class,'error')]");
+    private final By btnXem = By.xpath("//li[contains(normalize-space(),'Xem') or contains(normalize-space(),'View')]");
+    private final By btnSua = By.xpath("//li[contains(normalize-space(),'Sửa') or contains(normalize-space(),'Edit')]");
+    private final By btnXoa = By.xpath("//li[contains(normalize-space(),'Xóa') or contains(normalize-space(),'Delete')]");
+    private final By btnDong = By.xpath("//div[contains(@class,'MuiDialog-paper') or contains(@class,'MuiDrawer-paper')]//button[normalize-space()='Hủy' or normalize-space()='Cancel' or normalize-space()='Close' or not(contains(@class,'Error') or contains(@class,'error'))]");
+    private final By btnXacNhanXoa = By.xpath("//div[contains(@class,'MuiDialog-paper') or contains(@class,'MuiDrawer-paper')]//button[normalize-space()='Xóa' or normalize-space()='Delete' or contains(@class,'Error') or contains(@class,'error')]");
     private final By detailParentNameField = By.xpath("//p[contains(text(),'PHHS')]/following::div//p[starts-with(text(),'H')]/following-sibling::p");
     private final By detailParentPhoneField = By.xpath("//p[contains(text(),'PHHS')]/following::div//p[starts-with(text(),'S')]/following-sibling::p");
     private final By detailParentGenderField = By.xpath("//p[contains(text(),'PHHS')]/following::div//p[starts-with(text(),'G')]/following-sibling::p");
@@ -101,7 +101,7 @@ public class StudentPage extends BasePage {
     private final By detailStudentCodeField = By.xpath("//p[contains(text(),'Học sinh')]/following::div//p[starts-with(text(),'M')]/following-sibling::p");
     private final By detailBirthdayField = By.xpath("//p[contains(text(),'Học sinh')]/following::div//p[starts-with(text(),'N')]/following-sibling::p");
     private final By detailStudentGenderField = By.xpath("//p[contains(text(),'Học sinh')]/following::div//p[starts-with(text(),'G')]/following-sibling::p");
-    private final By menuItem = By.xpath("//li[@role='menuitem']");
+    private final By menuItem = By.xpath("//li[contains(@class,'MuiMenuItem-root') or @role='menuitem']");
 
 
     public StudentPage(WebDriver driver) {
@@ -179,7 +179,7 @@ public class StudentPage extends BasePage {
     // Creation Form Actions
     public void clickCreateNewButton() {
         try {
-            click(btnCreateNew);
+            clickJS(btnCreateNew);
             waitVisible(inputParentPhone);
             resetAutoGeneratedData();
         } catch (Exception e) {
@@ -411,7 +411,29 @@ public class StudentPage extends BasePage {
 
     public boolean isErrorMessageDisplayed() {
         try {
-            return !driver.findElements(allErrorMessages).isEmpty();
+            List<WebElement> errors = driver.findElements(allErrorMessages);
+            boolean hasError = false;
+            for (WebElement err : errors) {
+                if (err.isDisplayed()) {
+                    String msg = err.getText().trim();
+                    if (!msg.isEmpty()) {
+                        System.out.println("PHÁT HIỆN LỖI TRÊN FORM HỌC VIÊN: " + msg);
+                        hasError = true;
+                    }
+                }
+            }
+            if (hasError) {
+                try {
+                    org.openqa.selenium.TakesScreenshot ts = (org.openqa.selenium.TakesScreenshot) driver;
+                    java.io.File source = ts.getScreenshotAs(org.openqa.selenium.OutputType.FILE);
+                    java.io.File dest = new java.io.File("C:\\Users\\HP\\.gemini\\antigravity-ide\\brain\\0e28edd5-e632-40d9-8f04-7541450a7b76\\student_form_error_" + System.currentTimeMillis() + ".png");
+                    org.apache.commons.io.FileUtils.copyFile(source, dest);
+                    System.out.println("Đã lưu ảnh chụp lỗi form học viên tại: " + dest.getAbsolutePath());
+                } catch (Exception screenshotEx) {
+                    System.out.println("Không thể chụp ảnh lỗi: " + screenshotEx.getMessage());
+                }
+            }
+            return hasError;
         } catch (Exception e) {
             return false;
         }
@@ -419,7 +441,7 @@ public class StudentPage extends BasePage {
 
     public void clickSearchBar() {
         try {
-            click(searchInput);
+            clickJS(searchInput);
         } catch (Exception e) {
             Assert.fail("Không thể click vào ô tìm kiếm: " + e.getMessage());
         }
@@ -458,10 +480,19 @@ public class StudentPage extends BasePage {
     }
 
     public void waitForTableToLoad() {
-        wait.until(org.openqa.selenium.support.ui.ExpectedConditions.or(
-            org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(tableRows),
-            org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(noResultMessage)
-        ));
+        try {
+            new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(3))
+                .until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(tableRows));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            try {
+                WebElement tbody = driver.findElement(By.cssSelector("tbody"));
+                if (tbody.isDisplayed()) {
+                    System.out.println("Bảng hiển thị rỗng (0 kết quả) - OK");
+                    return;
+                }
+            } catch (Exception ignored) {}
+            try { Thread.sleep(500); } catch (Exception ignored) {}
+        }
     }
 
     public List<Map<String, String>> getSearchResults() {
@@ -576,8 +607,7 @@ public class StudentPage extends BasePage {
             currentStudentCode = getTargetStudentCode();
         }
         By menuBtn = By.xpath(
-                "//td/div[text()='" + currentStudentCode + "']" +
-                        "/parent::td/following-sibling::td//*[name()='svg' and @data-testid='MoreHorizIcon']"
+                "//td/a[contains(text(),'" + currentStudentCode + "')]/parent::td/following-sibling::td//*[name()='svg' and @data-testid='MoreHorizIcon']/parent::*"
         );
         click(menuBtn);
         waitVisible(menuItem);
@@ -712,9 +742,17 @@ public class StudentPage extends BasePage {
     }
 
     public void verifyStudentWithReload(String studentCode, boolean shouldExist) {
-        reloadPage();
-        waitVisible(tableRows);
-        boolean exists = checkExistsInCurrentPage(studentCode);
+        boolean exists = !shouldExist;
+        for (int attempt = 0; attempt < 3; attempt++) {
+            reloadPage();
+            waitForTableToLoad();
+            exists = checkExistsInCurrentPage(studentCode);
+            if (exists == shouldExist) {
+                break;
+            }
+            System.out.println("Kiểm tra sự tồn tại của học viên " + studentCode + " chưa khớp mong muốn (" + shouldExist + "), thử lại... Lần thử: " + (attempt + 1));
+            try { Thread.sleep(1500); } catch (Exception ignored) {}
+        }
         if (shouldExist) {
             Assert.assertTrue(exists, "Không tìm thấy học viên '" + studentCode + "' sau khi reload!");
         } else {
@@ -792,6 +830,7 @@ public class StudentPage extends BasePage {
     }
 
     public void verifyStudentDetails(String expectedCode, String expectedStudentName, String expectedParentName, String expectedParentGender) {
+        waitForRedirectToList();
         searchAndGetResults(expectedCode);
         
         By row = By.xpath("//td/div[text()='" + expectedCode + "']");

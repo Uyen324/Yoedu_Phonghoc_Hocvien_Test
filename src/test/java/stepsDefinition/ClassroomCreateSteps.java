@@ -72,13 +72,11 @@ public class ClassroomCreateSteps {
 
     @When("I enter classroom data with an existing code:")
     public void i_enter_classroom_data_with_an_existing_code(DataTable dataTable) {
-        List<Map<String, String>> data = dataTable.asMaps(String.class, String.class);
-        Map<String, String> row = data.get(0);
-        
-        this.lastEnteredCode = existingCodeInSystem != null ? existingCodeInSystem : "PHONG_AUTO_001";
-        this.lastEnteredName = row.get("Name");
-
-        classroomPage.enterClassroomInfo(lastEnteredCode, lastEnteredName, "", "", "Thạch Lam", "Hoạt động");
+        Map<String, String> row = dataTable.asMaps().get(0);
+        String targetCode = classroomPage.getTargetClassCode();
+        lastEnteredCode = targetCode;
+        lastEnteredName = row.get("Name");
+        classroomPage.enterClassroomInfo(targetCode, lastEnteredName, "", "", "", "");
     }
 
     @When("I click Save classroom")
