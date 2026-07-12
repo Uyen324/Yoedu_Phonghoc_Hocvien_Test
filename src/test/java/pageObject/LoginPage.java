@@ -4,7 +4,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
 import java.time.Duration;
 
 public class LoginPage extends BasePage {
@@ -33,7 +32,7 @@ public class LoginPage extends BasePage {
             type(inputUsername, username);
             type(inputPassword, password);
         } catch (Exception e) {
-            Assert.fail("Không thể nhập username/password: " + e.getMessage());
+            throw new RuntimeException("Không thể nhập username/password: " + e.getMessage(), e);
         }
     }
 
@@ -43,7 +42,7 @@ public class LoginPage extends BasePage {
             waitVisible(menuIcon);
             System.out.println("Đăng nhập thành công và đã xuất hiện menu icon.");
         } catch (Exception e) {
-            Assert.fail("Không thể click nút Đăng nhập hoặc đăng nhập thất bại: " + e.getMessage());
+            throw new RuntimeException("Không thể click nút Đăng nhập hoặc đăng nhập thất bại: " + e.getMessage(), e);
         }
     }
 }

@@ -28,15 +28,16 @@ Dự án kiểm thử tự động (Test Automation) cho hệ thống quản lý
 ## 📁 Cấu Trúc Thư Mục Dự Án (Project Structure)
 
 ```text
-d:\Test-Automation-YoEdu-PhongHoc-HocVien-main
+d:\Yoedu_Phonghoc_Hocvien_Test-main
 ├── .vscode/                     # Cấu hình IDE VSCode
 ├── downloads/                   # Thư mục lưu file tải về trong quá trình test (như Excel)
 ├── src
 │   ├── main
 │   │   └── resources
+│   │       ├── apiURL.json              # Chứa các endpoint API phục vụ kiểm thử
 │   │       ├── application.properties   # Cấu hình môi trường (URL, Browser, Timeouts...)
-│   │       ├── data.properties          # Dữ liệu phục vụ kiểm thử (test data)
-│   │       └── errorMessage.properties  # Lưu trữ các thông báo lỗi cần đối chiếu
+│   │       ├── errorMessage.properties  # Lưu trữ các thông báo lỗi hệ thống cần đối chiếu
+│   │       └── data.properties          # File dữ liệu phụ (không sử dụng trực tiếp)
 │   └── test
 │       ├── java
 │       │   ├── common
@@ -46,20 +47,31 @@ d:\Test-Automation-YoEdu-PhongHoc-HocVien-main
 │       │   │   ├── RunParallel.java       # Test Runner của TestNG chạy song song kịch bản Cucumber
 │       │   │   └── ThreadWebDriver.java   # Wrapper ThreadLocal quản lý WebDriver an toàn đa luồng
 │       │   ├── pageObject                 # Các lớp đối tượng trang (Page Objects)
-│       │   │   ├── LoginPage.java
-│       │   │   ├── CreateNewClassRoomPage.java
-│       │   │   ├── ClassRoomDetailPage.java
-│       │   │   ├── CreateNewStudentsPage.java
-│       │   │   ├── SearchStudentsPage.java
-│       │   │   └── ... (17+ Page Object classes quản lý UI element & thao tác)
-│       │   └── stepsDefinition            # Lớp ánh xạ mã nguồn kịch bản Gherkin sang Java
+│       │   │   ├── BasePage.java          # Lớp cha định nghĩa các tương tác UI cơ bản (click, type, wait...)
+│       │   │   ├── LoginPage.java         # Quản lý màn hình Đăng nhập
+│       │   │   ├── DashboardPage.java     # Quản lý thanh điều hướng và bảng điều khiển chung
+│       │   │   ├── ClassroomPage.java     # Quản lý UI & tương tác phòng học
+│       │   │   └── StudentPage.java       # Quản lý UI & tương tác học viên
+│       │   └── stepsDefinition            # Ánh xạ mã nguồn kịch bản Gherkin sang Java
 │       │       ├── ClassroomCreateSteps.java
+│       │       ├── ClassroomDeleteSteps.java
+│       │       ├── ClassroomSearchSteps.java
+│       │       ├── ClassroomStatusSteps.java
+│       │       ├── ClassroomViewEditSteps.java
+│       │       ├── CommonSteps.java
 │       │       ├── StudentCreateSteps.java
-│       │       └── ... (Các step chi tiết xử lý logic nghiệp vụ)
+│       │       ├── StudentDeleteSteps.java
+│       │       ├── StudentMiscSteps.java
+│       │       ├── StudentSearchSteps.java
+│       │       └── StudentViewEditSteps.java
 │       └── resources
-│           └── feature                    # Nơi lưu trữ kịch bản kiểm thử dạng file .feature
-│               ├── ManagementClassRoom.feature  # Kịch bản kiểm thử Quản lý Phòng Học
-│               └── ManagementStudents.feature   # Kịch bản kiểm thử Quản lý Học Viên
+│           ├── feature                    # Nơi lưu trữ kịch bản kiểm thử dạng file .feature
+│           │   ├── ManagementClassRoom.feature  # Kịch bản kiểm thử Quản lý Phòng Học
+│           │   └── ManagementStudents.feature   # Kịch bản kiểm thử Quản lý Học Viên
+│           └── testdata                   # Thư mục chứa dữ liệu test dạng properties
+│               ├── classroom.properties         # Dữ liệu test cho Phòng học
+│               ├── login.properties             # Dữ liệu đăng nhập hệ thống
+│               └── student.properties           # Dữ liệu test cho Học viên
 ├── pom.xml                      # Quản lý thư viện và plugin Maven
 └── testng.xml                   # Tệp cấu hình chạy test suite của TestNG
 ```
@@ -91,16 +103,19 @@ d:\Test-Automation-YoEdu-PhongHoc-HocVien-main
 2. **Apache Maven**: Phiên bản 3.6 trở lên.
 3. **Google Chrome**: Đã cài đặt trên máy chạy kiểm thử.
 
-### Cấu Hình Môi Trường
-Các thông số cấu hình chính nằm trong file [application.properties](file:///d:/Test-Automation-YoEdu-PhongHoc-HocVien-main/src/main/resources/application.properties):
-
-```properties
-browserName=chrome
-osName=Windows
-baseUrl=https://management.yoedu.vn
-timeSleep=3000
-objectTimeout=10
-```
+### Cấu Hình Môi Trường & Dữ Liệu
+* Cấu hình chính nằm trong file [application.properties](file:///d:/Yoedu_Phonghoc_Hocvien_Test-main/src/main/resources/application.properties):
+  ```properties
+  browserName=chrome
+  osName=Windows
+  baseUrl=https://management.yoedu.vn
+  timeSleep=3000
+  objectTimeout=10
+  ```
+* Dữ liệu test được lưu và tải từ thư mục `src/test/resources/testdata/` bao gồm các file:
+  * [login.properties](file:///d:/Yoedu_Phonghoc_Hocvien_Test-main/src/test/resources/testdata/login.properties) (Thông tin tài khoản đăng nhập)
+  * [classroom.properties](file:///d:/Yoedu_Phonghoc_Hocvien_Test-main/src/test/resources/testdata/classroom.properties) (Thông tin tạo mới/tìm kiếm phòng học)
+  * [student.properties](file:///d:/Yoedu_Phonghoc_Hocvien_Test-main/src/test/resources/testdata/student.properties) (Thông tin học viên mẫu)
 
 ---
 
@@ -113,7 +128,7 @@ mvn clean test
 ```
 
 ### 2. Chạy từ IDE (IntelliJ IDEA / Eclipse / VS Code)
-- Mở class [RunParallel.java](file:///d:/Test-Automation-YoEdu-PhongHoc-HocVien-main/src/test/java/common/RunParallel.java) hoặc file [testng.xml](file:///d:/Test-Automation-YoEdu-PhongHoc-HocVien-main/testng.xml).
+- Mở class [RunParallel.java](file:///d:/Yoedu_Phonghoc_Hocvien_Test-main/src/test/java/common/RunParallel.java) hoặc file [testng.xml](file:///d:/Yoedu_Phonghoc_Hocvien_Test-main/testng.xml).
 - Click chuột phải chọn **Run 'RunParallel'** hoặc **Run 'testng.xml'**.
 
 *Lưu ý:* Có thể lọc chạy theo Tag bằng cách cập nhật tham số `tags` trong `@CucumberOptions` ở class `RunParallel.java` (ví dụ: `tags = "@SmokeTest"` hoặc `tags = "@Regression"`).
@@ -130,5 +145,3 @@ Sau khi quá trình chạy test hoàn tất, hệ thống sẽ tự động tổ
 2. **Masterthought Advanced Report**:
    - Đường dẫn: `target/cucumber-html-reports/overview-features.html` (được tạo bởi plugin `maven-cucumber-reporting`).
    - Cung cấp biểu đồ tròn (Pie chart), thống kê thời gian chạy chi tiết của từng Step, Scenario, và Feature.
-
-

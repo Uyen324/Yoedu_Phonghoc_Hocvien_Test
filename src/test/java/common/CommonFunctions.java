@@ -8,7 +8,6 @@ import java.io.InputStreamReader;
 import java.nio.charset.Charset;
 import java.time.Duration;
 import java.util.Properties;
-import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -80,7 +79,7 @@ public class CommonFunctions {
             WebDriverWait driverWait = new WebDriverWait(driver, Duration.ofSeconds(timeOutInSec));
             driverWait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         } catch (Exception e) {
-            Assert.fail("Unable to locate web element: " + e.getMessage());
+            throw new RuntimeException("Unable to locate web element: " + e.getMessage(), e);
         }
     }
 

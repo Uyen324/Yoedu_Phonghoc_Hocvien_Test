@@ -2,7 +2,6 @@ package pageObject;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.testng.Assert;
 
 public class DashboardPage extends BasePage {
 
@@ -22,7 +21,7 @@ public class DashboardPage extends BasePage {
         try {
             click(menuIcon);
         } catch (Exception e) {
-            Assert.fail("Không thể click menu icon: " + e.getMessage());
+            throw new RuntimeException("Không thể click menu icon: " + e.getMessage(), e);
         }
     }
 
@@ -49,7 +48,7 @@ public class DashboardPage extends BasePage {
             click(duLieuNenMenu);
             click(phongHocMenu);
         } catch (Exception e) {
-            Assert.fail("Không thể chọn Dữ liệu nền -> Phòng học: " + e.getMessage());
+            throw new RuntimeException("Không thể chọn Dữ liệu nền -> Phòng học: " + e.getMessage(), e);
         }
     }
 
@@ -58,7 +57,7 @@ public class DashboardPage extends BasePage {
             click(quanLyHocVienMenu);
             click(hocVienMenu);
         } catch (Exception e) {
-            Assert.fail("Không thể chọn Quản lý học viên -> Học viên: " + e.getMessage());
+            throw new RuntimeException("Không thể chọn Quản lý học viên -> Học viên: " + e.getMessage(), e);
         }
     }
 }
